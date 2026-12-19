@@ -19,6 +19,7 @@ module.exports = async (req, res) => {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: C, text }),
     });
+    if (!r.ok) console.error("Telegram:", await r.text());
     return res.status(r.ok ? 200 : 502).json({ ok: r.ok });
   } catch (e) { return res.status(500).json({ ok: false }); }
 };
